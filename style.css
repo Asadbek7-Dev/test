@@ -1,0 +1,249 @@
+:root {
+  --bg-gradient: radial-gradient(circle, #9820e8 0%, #1dbafd 37%, #4576fc 100%);
+  --container-bg: rgba(255, 255, 255, 0.95);
+  --text-color: #333;
+  --li-bg: #ffffff;
+  --border-color: #9820e8;
+  --check-color: #28a745;
+}
+
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --container-bg: rgba(28, 28, 45, 0.98);
+  --text-color: #f0f0f0;
+  --li-bg: #252539;
+  --border-color: #1dbafd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass-container {
+  background: var(--container-bg);
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 420px;
+  color: var(--text-color);
+}
+
+.header-top { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+#themeToggle {
+  background: var(--border-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+h1 { text-align: center; margin-bottom: 1.5rem; letter-spacing: -1px; }
+
+/* Progress Bar */
+.progress-wrapper {
+  background: rgba(0,0,0,0.1);
+  height: 20px;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#progressBar {
+  background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+}
+
+#progressText {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: 0;
+  font-size: 11px;
+  line-height: 20px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+/* Input Box */
+.input-box { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(0,0,0,0.1);
+  background: var(--li-bg);
+  color: var(--text-color);
+  outline: none;
+}
+
+input[type="text"]:focus { border-color: var(--border-color); }
+
+#addBtn {
+  background: var(--border-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* To-Do List Item */
+ul { list-style: none; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+
+li {
+  background: var(--li-bg);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--border-color);
+  cursor: pointer;
+  position: relative;
+  animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fall-effect {
+  transform: translateX(50px) rotate(5deg) !important;
+  opacity: 0 !important;
+  transition: 0.4s;
+}
+
+li.completed {
+  border-left-color: var(--check-color);
+}
+
+li.completed .text-content {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-main { display: flex; justify-content: space-between; align-items: center; }
+
+/* Checkbox simulyatsiyasi */
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  margin-right: 12px;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+li.completed .checkbox-custom {
+  background: var(--check-color);
+  border-color: var(--check-color);
+  position: relative;
+}
+
+li.completed .checkbox-custom::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  position: absolute;
+  left: 2px;
+  top: -2px;
+}
+
+.time-stamp { font-size: 10px; color: #888; margin-top: 6px; display: block; }
+
+.delete-btn { color: #ff4d4d; font-size: 1.4rem; cursor: pointer; padding: 0 5px; }
+
+.edit-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--border-color);
+  color: var(--text-color);
+  font-size: inherit;
+  outline: none;
+  width: 90%;
+}
+
+/* Musur chelak tugmasi stili */
+.delete-btn {
+  color: #ff4d4d;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.delete-btn:hover {
+  background: rgba(255, 77, 77, 0.1);
+  transform: scale(1.1);
+}
+
+/* Maxsus Modal Oyna */
+.modal {
+  display: none; 
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--container-bg);
+  color: var(--text-color);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: modalPop 0.3s ease;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-btns {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.modal-btns button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-yes { background: #ff4d4d; color: white; }
+.btn-no { background: #ccc; color: #333; }
+.btn-yes:hover { opacity: 0.8; }
+.btn-no:hover { background: #bbb; }

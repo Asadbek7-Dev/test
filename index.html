@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="glass-container">
+        <div class="header-top">
+            <button id="themeToggle">🌙 Tungi rejim</button>
+        </div>
+
+        <h1>Rejalarim</h1>
+        
+        <div class="progress-wrapper">
+            <div id="progressBar"></div>
+            <span id="progressText">0% bajarildi</span>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="todoInput" placeholder="Yangi vazifa..." autocomplete="off">
+            <button onclick="addTask()" id="addBtn">Qo'shish</button>
+        </div>
+
+        <ul id="todoList"></ul>
+    </div>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Vazifani o'chirmoqchimisiz?</p>
+            <div class="modal-btns">
+                <button id="confirmBtn" class="btn-yes">Ha</button>
+                <button id="cancelBtn" class="btn-no">Yo'q</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
